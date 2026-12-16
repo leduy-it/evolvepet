@@ -20,12 +20,16 @@ final class BundledPetBootstrapTests: XCTestCase {
         try writePack("grove-evo", in: bundled, contents: "bundled")
         try writePack("volt", in: installed, contents: "custom")
         try writePack("mistrill", in: bundled, contents: "new")
+        try writePack("basaltuff", in: bundled, contents: "bundled")
+        try writePack("basaltuff", in: installed, contents: "imported")
 
         XCTAssertTrue(BundledPetBootstrap.installNewPacks(from: bundled, into: installed, defaults: defaults))
         let voltManifest = installed.appendingPathComponent("volt/pet.json")
         XCTAssertEqual(try String(contentsOf: voltManifest, encoding: .utf8), "custom")
         let deletedLegacyPack = installed.appendingPathComponent("grove-evo")
         XCTAssertFalse(FileManager.default.fileExists(atPath: deletedLegacyPack.path))
+        let importedManifest = installed.appendingPathComponent("basaltuff/pet.json")
+        XCTAssertEqual(try String(contentsOf: importedManifest, encoding: .utf8), "imported")
 
         let mistrill = installed.appendingPathComponent("mistrill")
         let mistrillManifest = mistrill.appendingPathComponent("pet.json")
