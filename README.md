@@ -264,7 +264,7 @@ AgentPet stands on the shoulders of an open community.
 - **The pets themselves are the community's.** The gallery mirrors thousands of companions from **Petdex** and **OpenPets**, alongside pets **submitted directly by AgentPet users**. Every pet asset is owned by its respective creator under their own license.
 - **Contributors and community ports** (above) shaped much of what AgentPet is today.
 
-AgentPet bundles no pet art of its own. If you hold rights to a character and want it removed, please see our [takedown page](https://agentpet.thenightwatcher.online/legal), and for pets sourced from Petdex, direct takedowns there.
+The macOS app bundles a curated set of companions from [hatch-pet-plus](https://github.com/leduy-it/hatch-pet-plus). If you hold rights to a character and want it removed, please see our [takedown page](https://agentpet.thenightwatcher.online/legal), and for pets sourced from Petdex, direct takedowns there.
 
 ## Support
 

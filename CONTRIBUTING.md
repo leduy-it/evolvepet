@@ -34,9 +34,17 @@ The split keeps logic (Core) independent of UI so it stays unit-testable.
 
 ## Pets
 
-AgentPet bundles no pet art. Pets use the open Codex pet-pack format
-(`pet.json` + an 8×9 spritesheet) and are added at runtime via Browse or import.
-Please do not commit pet assets to this repository.
+Community pets use the open Codex pet-pack format and are added via Browse or
+import. The macOS app also ships a curated set from
+[hatch-pet-plus](https://github.com/leduy-it/hatch-pet-plus). To update these
+bundled packs, copy their committed manifests and sprite sheets with:
+
+```bash
+python3 scripts/sync-bundled-pets.py ../hatch-pet-plus PET_ID [PET_ID ...] --revision COMMIT
+```
+
+Keep the upstream commit in the sync commit message. Use Browse or import for
+other artwork.
 
 ## Reporting issues
 
