@@ -21,9 +21,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         _ = AppLanguage.shared   // apply the saved language before any UI renders
+        let installedBundledPets = BundledPetBootstrap.installIfNeeded()
+        let priorityPet = PetController.shared.selectedPetID ??
+            (installedBundledPets ? BundledPetBootstrap.defaultSelection : nil)
         // Load only the selected pet up front so the menu bar + pet appear at
         // once; the rest of the library slices in on later run-loop ticks.
-        ImagePetStore.shared.loadFast(priorityID: PetController.shared.selectedPetID)
+        ImagePetStore.shared.loadFast(priorityID: priorityPet)
         if PetController.shared.selectedPetID == nil {
             PetController.shared.selectedPetID = ImagePetStore.shared.packs.first?.id
         }
@@ -41,7 +44,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         SettingsModel.shared.autoEnableDetectedAgentsIfNeeded()
         updater = UpdaterController.shared
         StatusBarController.shared.start()
-        BundledPetBootstrap.installIfNeeded()
         SettingsWindowController.shared.showOnFirstLaunch()
     }
 
