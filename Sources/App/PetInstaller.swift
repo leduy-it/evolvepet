@@ -211,7 +211,11 @@ enum BundledPetBootstrap {
 
     static func installIfNeeded() -> Bool {
         guard let bundledPets = Bundle.module.url(forResource: "pets", withExtension: nil) else {
-            DefaultPetBootstrap.installIfNeeded()
+            let defaults = UserDefaults.standard
+            if !defaults.bool(forKey: legacyDoneKey), defaults.stringArray(forKey: installedKey) == nil {
+                // Let launch populate the local library before checking whether it needs a starter.
+                Task { @MainActor in DefaultPetBootstrap.installIfNeeded() }
+            }
             return false
         }
         let petsDir = URL(fileURLWithPath: AgentPetPaths.baseDir).appendingPathComponent("pets")
@@ -220,9 +224,9 @@ enum BundledPetBootstrap {
 
     static func installNewPacks(from bundledPets: URL, into petsDir: URL, defaults: UserDefaults) -> Bool {
         let fm = FileManager.default
-        guard let entries = try? fm.contentsOfDirectory(at: bundledPets, includingPropertiesForKeys: nil) else {
-            return false
-        }
+        guard let entries = try? fm.contentsOfDirectory(
+            at: bundledPets, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
+        ) else { return false }
         let previousIDs = defaults.stringArray(forKey: installedKey)
         var installedIDs = Set(previousIDs ?? (defaults.bool(forKey: legacyDoneKey) ? legacyPackIDs : []))
 
