@@ -229,7 +229,7 @@ Pets use the open Codex pet-pack format (`pet.json` + a spritesheet). You can:
 - **Map animations** to states, resize, rename, and customise chat lines.
 - **Make your own** and [submit it](https://agentpet.thenightwatcher.online/submit) to the community gallery.
 
-This fork **bundles three evolving pets** (Volt, Sprocket, Pip) so a fresh install is ready to use offline , Volt is adopted by default, and each is a full evolution line that changes form as you level up. The bundled art is original and CC0. You can still browse and adopt any runtime pack from the online library exactly as before.
+The macOS app includes **15 bundled companions** for offline play. Volt is selected by default, and eight families change form as they level up, including Sprocket. Glasswake hovers like a jellyfish, and Knotling scurries on six legs.
 
 ## Platforms
 
